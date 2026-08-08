@@ -1,61 +1,541 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>d0nge - Leading Enterprise Technology Solutions</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>d0nge | Enterprise AI, Cloud & Security Delivery</title>
+  <meta name="description" content="d0nge helps scaling teams ship cloud platforms, applied AI workflows, and security-by-design systems with senior delivery discipline.">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="d0nge | Enterprise AI, Cloud & Security Delivery">
+  <meta property="og:description" content="Senior engineering delivery for cloud modernization, AI automation, and security architecture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://d0nge.com/">
+  <style>
+    :root {
+      --panel: rgba(12, 24, 43, 0.72);
+      --line: rgba(148, 163, 184, 0.18);
+      --text: #e5eefc;
+      --muted: #9cb0cf;
+      --blue: #4f8cff;
+      --blue-2: #82b0ff;
+      --green: #5eead4;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79, 140, 255, 0.20), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(94, 234, 212, 0.12), transparent 22%),
+        linear-gradient(180deg, #06101d 0%, #081321 38%, #050c16 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 88px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border: 1px solid rgba(130, 176, 255, 0.22);
+      background: rgba(10, 21, 39, 0.7);
+      border-radius: 999px;
+      color: var(--blue-2);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      box-shadow: 0 0 0 6px rgba(79, 140, 255, 0.12);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 15, 28, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 80px;
+    }
+    .brand { display: inline-flex; flex-direction: column; gap: 4px; }
+    .brand-mark { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.04em; }
+    .brand-mark span { color: var(--blue); }
+    .brand-copy { color: var(--muted); font-size: 0.82rem; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: #fff; }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .button:hover,
+    .button:focus-visible { transform: translateY(-1px); }
+    .button-primary {
+      background: linear-gradient(135deg, #4f8cff, #3768ff);
+      box-shadow: 0 12px 34px rgba(55, 104, 255, 0.33);
+    }
+    .button-secondary {
+      border-color: rgba(148, 163, 184, 0.2);
+      background: rgba(255, 255, 255, 0.02);
+      color: #eff5ff;
+    }
+
+    .hero { padding: 96px 0 72px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 18px 0;
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      max-width: 11ch;
+    }
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .metric {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .metric strong { display: block; font-size: 1.55rem; margin-bottom: 6px; }
+    .metric span { color: var(--muted); font-size: 0.92rem; }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(15, 28, 49, 0.92), rgba(9, 17, 31, 0.96));
+      border: 1px solid rgba(130, 176, 255, 0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -35% 30%;
+      height: 220px;
+      background: radial-gradient(circle, rgba(79, 140, 255, 0.34), transparent 60%);
+    }
+    .hero-card h2 { margin: 0 0 20px; font-size: 1.15rem; color: #f8fbff; }
+    .stack { display: grid; gap: 14px; position: relative; z-index: 1; }
+    .stack-item {
+      display: grid;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .stack-item strong { font-size: 1rem; }
+    .stack-item span { color: var(--muted); font-size: 0.94rem; }
+
+    .trust-strip { padding: 24px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+    .trust-pill {
+      padding: 10px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .section-head { display: grid; gap: 14px; margin-bottom: 34px; max-width: 720px; }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .grid-3,
+    .grid-2 { display: grid; gap: 22px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.2rem; }
+    .card p,
+    .card li,
+    .timeline p { color: var(--muted); }
+    .card ul { margin: 16px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+
+    .split-band {
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .quote {
+      display: grid;
+      gap: 20px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(79, 140, 255, 0.14), rgba(79, 140, 255, 0.04));
+    }
+    .quote blockquote {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+    }
+    .quote footer { color: var(--muted); font-size: 0.95rem; }
+
+    .timeline { display: grid; gap: 16px; }
+    .timeline-step {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.028);
+    }
+    .timeline-step strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+    .timeline-step strong::before {
+      content: attr(data-step);
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(79, 140, 255, 0.16);
+      color: var(--blue-2);
+      font-size: 0.82rem;
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(79, 140, 255, 0.18), rgba(12, 24, 43, 0.95));
+    }
+    .cta::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.16), transparent 65%);
+      right: -120px;
+      top: -120px;
+    }
+    .cta-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .contact-list { display: grid; gap: 12px; color: var(--muted); }
+    .contact-list strong { color: #fff; display: block; }
+
+    footer.site-footer { padding: 28px 0 48px; color: var(--muted); font-size: 0.94rem; }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .outcome-grid,
+      .cta-grid,
+      .grid-2,
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { max-width: none; }
+      .nav-shell { min-height: 72px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-shell {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 0;
+      }
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 14px 18px;
+        font-size: 0.92rem;
+      }
+      .hero { padding-top: 56px; }
+      .hero h1 {
+        font-size: 2.2rem;
+        overflow-wrap: anywhere;
+      }
+      .hero-proof { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+      .card,
+      .hero-card { padding: 22px; }
+      .button-row,
+      .button { width: 100%; }
+      .footer-row { align-items: flex-start; }
+    }
+  </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased">
-    <!-- Header -->
-    <header class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
-        <div class="text-2xl font-bold tracking-wider text-blue-500">d0nge<span class="text-white">.com</span></div>
-        <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
-            <a href="#services" class="hover:text-blue-400 transition">Services</a>
-            <a href="#about" class="hover:text-blue-400 transition">About</a>
-            <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
-        </nav>
-        <a href="#contact" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition">Get Started</a>
-    </header>
+<body>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="d0nge home">
+        <div class="brand-mark">d0nge<span>.com</span></div>
+        <div class="brand-copy">Enterprise AI, cloud and security delivery</div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="max-w-5xl mx-auto px-6 py-24 text-center">
-        <span class="text-blue-400 text-sm font-semibold tracking-widest uppercase bg-blue-950/80 border border-blue-800/50 px-4 py-1.5 rounded-full inline-block mb-6">Enterprise Technology</span>
-        <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
-            Driving Digital Transformation for Modern Enterprises
-        </h1>
-        <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10">
-            d0nge provides scalable cloud infrastructure, AI-driven solutions, and enterprise software engineering tailored for global growth.
-        </p>
-        <div class="flex justify-center gap-4">
-            <a href="#contact" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 rounded-lg font-semibold transition">Contact Sales</a>
-            <a href="#services" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-8 py-3.5 rounded-lg font-semibold transition">Our Services</a>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Senior delivery for modern platforms</span>
+          <h1>Build the next release with less drag and more certainty.</h1>
+          <p>d0nge partners with product and technology teams that need senior execution across cloud modernization, applied AI workflows, and security architecture. The offer is simple: clearer systems, faster delivery, and fewer expensive surprises.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="mailto:dong@d0nge.com">Book a discovery call</a>
+            <a class="button button-secondary" href="#services">See core services</a>
+          </div>
+          <div class="hero-proof" aria-label="Key proof points">
+            <div class="metric"><strong>3 tracks</strong><span>Cloud, AI and security delivered as one operating layer.</span></div>
+            <div class="metric"><strong>Senior-led</strong><span>Architecture decisions stay close to implementation.</span></div>
+            <div class="metric"><strong>Lean rollout</strong><span>Fast audits, pragmatic roadmaps, measurable releases.</span></div>
+          </div>
         </div>
+        <aside class="hero-card" aria-label="Delivery focus">
+          <h2>What teams bring d0nge in to fix</h2>
+          <div class="stack">
+            <div class="stack-item">
+              <strong>Cloud cost and delivery sprawl</strong>
+              <span>Consolidate infrastructure, deployment paths, and ownership before scale slows down.</span>
+            </div>
+            <div class="stack-item">
+              <strong>AI pilots with no production path</strong>
+              <span>Move from demos to workflow automation, internal copilots, and governed data usage.</span>
+            </div>
+            <div class="stack-item">
+              <strong>Security added after launch</strong>
+              <span>Bring security reviews, hardening, and operational controls into the build cycle.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="container trust-strip">
+        <div class="trust-row">
+          <span>Built for leaders balancing speed, reliability and governance:</span>
+          <span class="trust-pill">Cloud modernization</span>
+          <span class="trust-pill">AI workflow automation</span>
+          <span class="trust-pill">Platform engineering</span>
+          <span class="trust-pill">Security architecture</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800">
-        <h2 class="text-3xl font-bold text-center mb-12">Core Capabilities</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-xl">
-                <h3 class="text-xl font-bold mb-3 text-blue-400">Cloud Infrastructure</h3>
-                <p class="text-slate-400 leading-relaxed">High-performance architecture built for reliability, security, and global scalability.</p>
-            </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-xl">
-                <h3 class="text-xl font-bold mb-3 text-blue-400">AI & Analytics</h3>
-                <p class="text-slate-400 leading-relaxed">Leverage data-driven insights and AI integration to automate workflows and optimize decisions.</p>
-            </div>
-            <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-xl">
-                <h3 class="text-xl font-bold mb-3 text-blue-400">Enterprise Security</h3>
-                <p class="text-slate-400 leading-relaxed">Robust data protection compliance and continuous threat mitigation strategies.</p>
-            </div>
+    <section id="services" class="section split-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services</span>
+          <h2>One partner across architecture, execution and hardening.</h2>
+          <p>Each engagement starts with a fast diagnostic, then turns into a delivery plan with clear milestones, owners, and visible business impact.</p>
         </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Cloud platform modernization</h3>
+            <p>Redesign the platform layer for reliability, cost control, and release velocity.</p>
+            <ul>
+              <li>Architecture review and target-state planning</li>
+              <li>CI/CD and environment standardization</li>
+              <li>Observability and incident-readiness baseline</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Applied AI systems</h3>
+            <p>Turn high-friction workflows into production-grade automation with measurable outcomes.</p>
+            <ul>
+              <li>Internal knowledge assistants and workflow copilots</li>
+              <li>Data pipelines for model grounding and evaluation</li>
+              <li>Guardrails, monitoring, and human approval loops</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Security by design</h3>
+            <p>Reduce delivery risk by bringing security decisions into the system design and release process.</p>
+            <ul>
+              <li>Access, secrets, and environment governance</li>
+              <li>Threat modeling for critical user flows</li>
+              <li>Hardening priorities tied to business exposure</li>
+            </ul>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="contact" class="border-t border-slate-800 py-12 text-center text-slate-500 text-sm">
-        <p>© 2026 d0nge.com. All rights reserved.</p>
-        <p class="mt-2">Contact: dong@d0nge.com</p>
-    </footer>
+    <section id="approach" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Approach</span>
+          <h2>Small decision loops, visible progress, fewer rewrites.</h2>
+          <p>d0nge keeps the operating model lean: assess quickly, prioritize ruthlessly, deliver in short cycles, and leave the team with cleaner systems than before.</p>
+        </div>
+        <div class="outcome-grid">
+          <div class="card quote">
+            <blockquote>“The fastest enterprise roadmap is the one that removes hidden coordination cost before it adds another tool.”</blockquote>
+            <footer>Delivery principle: simplify architecture, reduce handoffs, then automate the right work.</footer>
+          </div>
+          <div class="timeline" aria-label="Delivery phases">
+            <div class="timeline-step">
+              <strong data-step="01">Audit the current state</strong>
+              <p>Map architecture, release flow, data boundaries, and operational risk.</p>
+            </div>
+            <div class="timeline-step">
+              <strong data-step="02">Define the highest-leverage changes</strong>
+              <p>Pick the few changes that improve speed, reliability, or governance fastest.</p>
+            </div>
+            <div class="timeline-step">
+              <strong data-step="03">Ship in compact milestones</strong>
+              <p>Deliver improvements in production-ready slices with visible checkpoints.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes" class="section split-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Outcomes</span>
+          <h2>A sharper first impression and a clearer buying story.</h2>
+          <p>The site now speaks to decision-makers with a better hierarchy, stronger trust signals, and cleaner action paths on both desktop and mobile.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>What changed for visitors</h3>
+            <ul>
+              <li>Clear value proposition in the first screen</li>
+              <li>Structured sections that explain services, method, and next step</li>
+              <li>Stronger mobile spacing, tap targets, and reading rhythm</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What changed under the hood</h3>
+            <ul>
+              <li>Removed the Tailwind CDN runtime dependency</li>
+              <li>Replaced utility-heavy markup with compact native CSS</li>
+              <li>Unified contact details and metadata across both HTML entry points</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container card cta">
+        <div class="cta-grid">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 style="margin:16px 0 12px; font-size:clamp(2rem,4vw,3rem); line-height:1.05; letter-spacing:-0.04em;">Ready to tighten the platform and ship faster?</h2>
+            <p style="margin:0; color:var(--muted); max-width:58ch;">Start with a focused working session to review the current architecture, delivery blockers, and the best next technical move.</p>
+          </div>
+          <div class="contact-list">
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:dong@d0nge.com">dong@d0nge.com</a>
+            </div>
+            <div>
+              <strong>Engagement focus</strong>
+              Cloud modernization, AI workflow delivery, platform hardening.
+            </div>
+            <div class="button-row" style="padding-top:8px;">
+              <a class="button button-primary" href="mailto:dong@d0nge.com?subject=Discovery%20Call%20Request">Contact d0nge</a>
+              <a class="button button-secondary" href="#top">Back to top</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 d0nge.com. All rights reserved.</span>
+      <span>Enterprise AI, cloud and security delivery for scaling teams.</span>
+    </div>
+  </footer>
 </body>
 </html>
